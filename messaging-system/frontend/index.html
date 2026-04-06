@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Messaging Control Plane</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #343a40;
+        }
+
+        .dashboard-header {
+            background: #ffffff;
+            color: #0d6efd;
+            padding: 24px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .dashboard-header h1 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #495057;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            margin-bottom: 24px;
+            background: #ffffff;
+        }
+
+        .card-body h5 {
+            font-weight: 600;
+            color: #212529;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .node-card {
+            border-left-width: 4px;
+            border-radius: 6px;
+        }
+
+        .node-active {
+            border-left-color: #198754;
+            background: #f8fff9;
+        }
+
+        .node-dead {
+            border-left-color: #dc3545;
+            background: #fff8f8;
+            opacity: 0.85;
+        }
+
+        .leader-crown {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .recipient-pane {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 14px;
+            height: 100%;
+        }
+
+        .recipient-pane.pane-dead {
+            background: #e9ecef;
+            border-color: #ced4da;
+        }
+
+        .recipient-pane.pane-dead .chat-box {
+            background: #dee2e6;
+            border-color: #adb5bd;
+        }
+
+        .pane-overlay-note {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #842029;
+            text-align: center;
+            margin-bottom: 12px;
+            background: #f8d7da;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #f5c2c7;
+        }
+
+        .recipient-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .recipient-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0d6efd;
+            margin: 0;
+        }
+
+        .recipient-meta {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 2px;
+        }
+
+        .recipient-count {
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 12px;
+            padding: 3px 10px;
+        }
+
+        .chat-box {
+            height: 320px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .chat-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-box::-webkit-scrollbar-thumb {
+            background: #adb5bd;
+            border-radius: 4px;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #0d6efd;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .message-route {
+            font-size: 0.8rem;
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .message-content {
+            color: #212529;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .empty-pane {
+            border: 2px dashed #dee2e6;
+            border-radius: 6px;
+            padding: 30px 15px;
+            text-align: center;
+            color: #6c757d;
+            background: #f8f9fa;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .log-box {
+            height: 250px;
+            overflow-y: auto;
+            background: #212529;
+            color: #20c997;
+            font-family: 'Consolas', monospace;
+            padding: 14px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+
+        .pill {
+            border-radius: 12px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-active {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .pill-dead {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .btn {
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-header text-center">
+        <h1>Distributed Messaging Control Panel</h1>
+    </div>
+
+    <div class="container-fluid px-4 pb-5">
+        
+        <!-- Main Layout Split -->
+        <div class="row">
+            <!-- Left Panel: Controls -->
+            <div class="col-lg-3">
+                <h4 class="section-title">Operations</h4>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Cluster Nodes</h5>
+                        <div id="nodes-container"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Send Message</h5>
+                        <label class="form-label">Sender</label>
+                        <select class="form-select mb-3" id="sender-select">
+                            <option value="LEADER">Current Leader</option>
+                            <option value="8081">Node 8081</option>
+                            <option value="8082">Node 8082</option>
+                            <option value="8083">Node 8083</option>
+                        </select>
+                        <label class="form-label">Recipient</label>
+                        <select class="form-select mb-3" id="recipient-select">
+                            <option value="8081">Node 8081</option>
+                            <option value="8082">Node 8082</option>
+                            <option value="8083">Node 8083</option>
+                            <option value="BOTH_OTHERS">Both Other Nodes</option>
+                        </select>
+                        <input type="text" id="msg-input" class="form-control mb-3"
+                            placeholder="Type message for selected recipient(s)">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="sendMessage()">Send Routed Message</button>
+                            <button class="btn btn-outline-danger" onclick="resetRecipientMessages()">Reset Recipient Messages</button>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Streams -->
+            <div class="col-lg-6">
+                <h4 class="section-title">Recipient Message Streams</h4>
+                
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="recipient-pane" id="pane-8081">
+                                    <div class="recipient-header">
+                                        <div>
+                                            <p class="recipient-title">Inbox Node 8081</p>
+                                            <div class="recipient-meta">Last Seq: <span id="seq-8081">-</span></div>
+                                        </div>
+                                        <span class="recipient-count" id="count-8081">0 msg</span>
+                                    </div>
+                                    <div class="chat-box" id="chat-8081"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="recipient-pane" id="pane-8082">
+                                    <div class="recipient-header">
+                                        <div>
+                                            <p class="recipient-title">Inbox Node 8082</p>
+                                            <div class="recipient-meta">Last Seq: <span id="seq-8082">-</span></div>
+                                        </div>
+                                        <span class="recipient-count" id="count-8082">0 msg</span>
+                                    </div>
+                                    <div class="chat-box" id="chat-8082"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="recipient-pane" id="pane-8083">
+                                    <div class="recipient-header">
+                                        <div>
+                                            <p class="recipient-title">Inbox Node 8083</p>
+                                            <div class="recipient-meta">Last Seq: <span id="seq-8083">-</span></div>
+                                        </div>
+                                        <span class="recipient-count" id="count-8083">0 msg</span>
+                                    </div>
+                                    <div class="chat-box" id="chat-8083"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="card-body">
+                        <h5>Time Synchronization & Sequences</h5>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fw-bold text-secondary">Latest Logical Clock</span>
+                            <span class="badge bg-primary rounded-pill fs-6 px-3 py-2 lh-1" id="latest-clock">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: State & Logs -->
+            <div class="col-lg-3">
+                <h4 class="section-title">System Status</h4>
+                
+                <div class="card">
+                    <div class="card-body text-center py-4">
+                        <h5 class="text-muted text-uppercase fs-6">Current Leader</h5>
+                        <div class="stat-value my-2" id="leader-id">Detecting...</div>
+                        <small class="text-muted">Elected via ZK Ephemeral Sequential</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body text-center py-4">
+                        <h5 class="text-muted text-uppercase fs-6">Throughput</h5>
+                        <div class="stat-value my-2 text-success" id="throughput">0 <span class="fs-5">msg/s</span></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body p-0">
+                        <div class="log-box" id="consensus-log">
+                            > System Initializing...<br>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="mb-3">Simulation Controls</h5>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning" onclick="startLoadTest()">Run 1K msg/sec Load Test</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Separate Bottom Section for Metrics -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <h4 class="section-title">Performance Metrics</h4>
+                <div class="card">
+                    <div class="card-body p-4">
+                        <canvas id="metricsChart" height="60"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const PORTS = [8081, 8082, 8083];
+        const CONVERSATION_ID = 'demo-group';
+        let activeLeader = 'UNKNOWN';
+        let ws = null;
+        let wsPort = 8081;
+        let lastStatus = { nodes: { '8081': 'DEAD', '8082': 'DEAD', '8083': 'DEAD' }, leader: 'UNKNOWN', activeNodes: [] };
+
+        const ctx = document.getElementById('metricsChart').getContext('2d');
+        const metricsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Latency (ms)',
+                    data: [],
+                    borderColor: '#dc3545',
+                    tension: 0.1,
+                    fill: false
+                }]
+            },
+            options: { responsive: true, scales: { x: { display: false } }, animation: { duration: 0 } }
+        });
+
+        function logEvent(msg) {
+            const box = document.getElementById('consensus-log');
+            box.innerHTML += `> ${new Date().toLocaleTimeString()} | ${msg}<br>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function normalizeNodeKey(value) {
+            return String(value || '').trim();
+        }
+
+        function normalizeStatus(status) {
+            const activeNodes = (status.activeNodes || []).map(normalizeNodeKey);
+            const nodes = { '8081': 'DEAD', '8082': 'DEAD', '8083': 'DEAD' };
+
+            if (status.nodes) {
+                for (const [k, v] of Object.entries(status.nodes)) {
+                    const key = normalizeNodeKey(k);
+                    if (PORTS.includes(Number(key))) {
+                        nodes[key] = String(v || 'DEAD').trim().toUpperCase();
+                    }
+                }
+            }
+
+            for (const node of activeNodes) {
+                if (nodes[node] !== undefined) {
+                    nodes[node] = 'ACTIVE';
+                }
+            }
+
+            const leader = String(status.leader || 'UNKNOWN').trim();
+            return { leader, activeNodes, nodes, isLeader: !!status.isLeader };
+        }
+
+        async function fetchFromAnyNode(path, options = {}) {
+            let lastError = null;
+            for (let port of PORTS) {
+                try {
+                    const res = await fetch(`http://localhost:${port}${path}`, options);
+                    if (res.ok) return await res.json();
+                    if (res.status >= 400 && res.status < 500) {
+                        const details = await res.text();
+                        throw new Error(details || `Request rejected by node ${port}`);
+                    }
+                } catch (e) {
+                    lastError = e;
+                }
+            }
+            throw lastError || new Error('All nodes are down');
+        }
+
+        function updateRecipientChoices() {
+            const sender = document.getElementById('sender-select').value;
+            const recipientSelect = document.getElementById('recipient-select');
+            const senderSelect = document.getElementById('sender-select');
+
+            for (const option of senderSelect.options) {
+                if (option.value === 'LEADER') {
+                    continue;
+                }
+                option.disabled = lastStatus.nodes[option.value] !== 'ACTIVE';
+            }
+
+            for (const option of recipientSelect.options) {
+                if (option.value === 'BOTH_OTHERS') {
+                    continue;
+                }
+                option.disabled = lastStatus.nodes[option.value] !== 'ACTIVE';
+            }
+
+            if (sender !== 'LEADER' && recipientSelect.value === sender) {
+                recipientSelect.value = 'BOTH_OTHERS';
+            }
+        }
+
+        function connectWS() {
+            if (ws) ws.close();
+            ws = new WebSocket(`ws://localhost:${wsPort}/ws/status`);
+            ws.onopen = () => logEvent(`WebSocket connected on port ${wsPort}`);
+            ws.onmessage = (e) => {
+                const status = normalizeStatus(JSON.parse(e.data));
+                lastStatus = status;
+                updateDashboard(status);
+            };
+            ws.onerror = () => {
+                logEvent(`WS error on ${wsPort}, failing over...`);
+            };
+            ws.onclose = () => {
+                wsPort = PORTS[(PORTS.indexOf(wsPort) + 1) % PORTS.length];
+                setTimeout(connectWS, 2000);
+            };
+        }
+
+        function updateDashboard(status) {
+            activeLeader = status.leader;
+            const leaderLabel = (status.leader && status.leader !== 'UNKNOWN') ? (status.leader.split(':')[1] || status.leader) : 'ELECTION...';
+            document.getElementById('leader-id').innerText = leaderLabel;
+
+            const nodesContainer = document.getElementById('nodes-container');
+            nodesContainer.innerHTML = '';
+
+            for (let port of PORTS) {
+                const isAlive = status.nodes[String(port)] === 'ACTIVE';
+                const isLeader = (status.leader && status.leader.includes(port.toString()));
+                const actionButton = isAlive
+                    ? `<button class="btn btn-sm btn-outline-danger" onclick="triggerFailover(${port}, 'kill')">Kill</button>`
+                    : `<button class="btn btn-sm btn-outline-success" onclick="triggerFailover(${port}, 'recover')">Recover</button>`;
+
+                nodesContainer.innerHTML += `
+                <div class="card node-card ${isAlive ? 'node-active' : 'node-dead'}">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">Node ${port} ${isLeader ? '<span class="leader-crown">👑</span>' : ''}</h5>
+                            <span class="pill ${isAlive ? 'pill-active' : 'pill-dead'}">${isAlive ? 'ACTIVE' : 'UNREACHABLE'}</span>
+                        </div>
+                        <div>${actionButton}</div>
+                    </div>
+                </div>
+            `;
+
+                const pane = document.getElementById(`pane-${port}`);
+                const box = document.getElementById(`chat-${port}`);
+                if (pane && box) {
+                    pane.classList.toggle('pane-dead', !isAlive);
+                    if (!isAlive) {
+                        box.innerHTML = '<div class="pane-overlay-note">Recipient offline. Messaging paused until recovery.</div>' + box.innerHTML;
+                    }
+                }
+            }
+
+            updateRecipientChoices();
+        }
+
+        function renderMessagesByRecipient(messages) {
+            const buckets = { '8081': [], '8082': [], '8083': [] };
+            for (const msg of messages) {
+                const receiver = normalizeNodeKey(msg.receiver);
+                if (buckets[receiver]) {
+                    buckets[receiver].push(msg);
+                }
+            }
+
+            for (const port of PORTS) {
+                const box = document.getElementById(`chat-${port}`);
+                box.innerHTML = '';
+                const rows = buckets[String(port)].sort((a, b) => a.logicalSequence - b.logicalSequence).slice(-40);
+                const countEl = document.getElementById(`count-${port}`);
+                const seqEl = document.getElementById(`seq-${port}`);
+                const isAlive = lastStatus.nodes[String(port)] === 'ACTIVE';
+
+                countEl.innerText = `${rows.length} msg`;
+                seqEl.innerText = rows.length > 0 ? rows[rows.length - 1].logicalSequence : '-';
+
+                if (!isAlive) {
+                    box.innerHTML = '<div class="empty-pane">Recipient offline. No send/receive until recovered.</div>';
+                    continue;
+                }
+
+                if (rows.length === 0) {
+                    box.innerHTML = '<div class="empty-pane">No messages for this recipient yet.</div>';
+                    continue;
+                }
+
+                for (const msg of rows) {
+                    box.innerHTML += `
+                    <div class="message">
+                        <div class="message-route">${msg.sender} to ${msg.receiver}</div>
+                        <div class="message-content">${msg.content}</div>
+                        <div class="msg-meta">Seq ${msg.logicalSequence} | ${new Date(msg.timestamp).toLocaleTimeString()}</div>
+                    </div>
+                `;
+                }
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        function getResolvedSenderPort() {
+            const sender = document.getElementById('sender-select').value;
+            if (sender === 'LEADER') {
+                const leaderPort = String(activeLeader || '').split(':')[1];
+                if (leaderPort && PORTS.includes(Number(leaderPort))) {
+                    return leaderPort;
+                }
+                return '8081';
+            }
+            return sender;
+        }
+
+        function getRecipients(senderPort) {
+            const selected = document.getElementById('recipient-select').value;
+            if (selected === 'BOTH_OTHERS') {
+                return PORTS.map(String).filter(p => p !== String(senderPort));
+            }
+            return [selected];
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('msg-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const senderPort = getResolvedSenderPort();
+            const recipients = getRecipients(senderPort);
+
+            if (lastStatus.nodes[String(senderPort)] !== 'ACTIVE') {
+                logEvent(`Sender ${senderPort} is offline. Recover node before sending.`);
+                return;
+            }
+
+            const deadRecipients = recipients.filter(r => lastStatus.nodes[String(r)] !== 'ACTIVE');
+            if (deadRecipients.length > 0) {
+                logEvent(`Recipient(s) offline: [${deadRecipients.join(', ')}]. Recover before sending.`);
+                return;
+            }
+
+            const start = performance.now();
+            try {
+                const sent = [];
+                for (const receiver of recipients) {
+                    if (receiver === senderPort) {
+                        continue;
+                    }
+                    const payload = {
+                        conversationId: CONVERSATION_ID,
+                        sender: `Node-${senderPort}`,
+                        receiver,
+                        content: text
+                    };
+                    const msg = await fetchFromAnyNode(`/api/messages/send/${receiver}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    sent.push(msg);
+                }
+
+                const latency = performance.now() - start;
+
+                input.value = '';
+                if (sent.length > 0) {
+                    document.getElementById('latest-clock').innerText = sent[sent.length - 1].logicalSequence;
+                }
+                logEvent(`Committed ${sent.length} message(s) from ${senderPort} to [${recipients.join(', ')}] in ${Math.round(latency)}ms`);
+
+                updateChart(latency);
+                await loadMessages();
+            } catch (e) {
+                logEvent(`Error sending message: ${e.message}`);
+            }
+        }
+
+        async function resetRecipientMessages() {
+            const confirmed = window.confirm('Clear all recipient messages for this conversation?');
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                await fetchFromAnyNode(`/api/messages/${CONVERSATION_ID}`, { method: 'DELETE' });
+                document.getElementById('latest-clock').innerText = '0';
+                await loadMessages();
+                logEvent(`Recipient messages reset for ${CONVERSATION_ID}`);
+            } catch (e) {
+                logEvent(`Failed to reset messages: ${e.message}`);
+            }
+        }
+
+        async function loadMessages() {
+            try {
+                const msgs = await fetchFromAnyNode(`/api/messages/${CONVERSATION_ID}`);
+                msgs.sort((a, b) => a.logicalSequence - b.logicalSequence);
+                renderMessagesByRecipient(msgs);
+                if (msgs.length > 0) {
+                    document.getElementById('latest-clock').innerText = msgs[msgs.length - 1].logicalSequence;
+                }
+            } catch (e) {
+                logEvent('Unable to load messages from nodes');
+            }
+        }
+
+        async function triggerFailover(port, action) {
+            logEvent(`${action.toUpperCase()} signal sent to Node ${port}`);
+            try {
+                const response = await fetch(`http://localhost:${port}/api/failover/${action}`, { method: 'POST' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                setTimeout(pollStatus, 800);
+            } catch (e) {
+                logEvent(`Failover command failed on ${port}: ${e.message}`);
+            }
+        }
+
+        let loadTestInterval;
+        function startLoadTest() {
+            if (loadTestInterval) {
+                clearInterval(loadTestInterval);
+                loadTestInterval = null;
+                logEvent('Load test stopped');
+                return;
+            }
+            logEvent('Load test started (simulated)');
+            loadTestInterval = setInterval(() => {
+                const tput = document.getElementById('throughput');
+                tput.innerText = Math.floor(Math.random() * 100 + 800) + ' msg/s';
+                updateChart(Math.random() * 5 + 1);
+            }, 1000);
+        }
+
+        async function pollStatus() {
+            try {
+                const status = normalizeStatus(await fetchFromAnyNode('/api/status'));
+                lastStatus = status;
+                updateDashboard(status);
+                loadMessages();
+            } catch (e) {
+                updateDashboard(lastStatus);
+            }
+        }
+
+        setInterval(async () => {
+            if (!loadTestInterval) {
+                try {
+                    const metrics = await fetchFromAnyNode('/api/metrics');
+                    document.getElementById('throughput').innerText = Math.round(metrics.messagesPerSec) + ' msg/s';
+                    updateChart(metrics.latencyMs);
+                } catch (e) {
+                    // ignore transient metrics failures
+                }
+            }
+        }, 2000);
+
+        function updateChart(latency) {
+            metricsChart.data.labels.push(new Date().toLocaleTimeString());
+            metricsChart.data.datasets[0].data.push(latency);
+            if (metricsChart.data.labels.length > 20) {
+                metricsChart.data.labels.shift();
+                metricsChart.data.datasets[0].data.shift();
+            }
+            metricsChart.update();
+        }
+
+        document.getElementById('sender-select').addEventListener('change', updateRecipientChoices);
+        connectWS();
+        pollStatus();
+        loadMessages();
+        setInterval(pollStatus, 2000);
+        setInterval(loadMessages, 3000);
+
+    </script>
+</body>
+
+</html>

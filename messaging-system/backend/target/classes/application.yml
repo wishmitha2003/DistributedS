@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:${server.port:8081}}
+
+zk:
+  servers: ${ZK_SERVERS:${zk.servers:localhost:2181}}
+
+spring:
+  application:
+    name: distributed-messaging
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.msg: INFO
+    org.apache.zookeeper: WARN
+    org.apache.curator: WARN

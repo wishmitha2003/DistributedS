@@ -1,0 +1,85 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.msg:messaging >--------------------------
+[INFO] Building messaging 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.3:run (default-cli) > test-compile @ messaging >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ messaging ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ messaging ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ messaging ---
+[INFO] skip non existing resourceDirectory F:\portfolio3\DistributedS\messaging-system\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ messaging ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot:3.2.3:run (default-cli) < test-compile @ messaging <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.3:run (default-cli) @ messaging ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.3)
+
+2026-04-07T01:10:08.685+05:30  INFO 26212 --- [distributed-messaging] [           main] com.msg.MessagingApplication             : Starting MessagingApplication using Java 17.0.12 with PID 26212 (F:\portfolio3\DistributedS\messaging-system\backend\target\classes started by ADMIN in F:\portfolio3\DistributedS\messaging-system\backend)
+2026-04-07T01:10:08.692+05:30  INFO 26212 --- [distributed-messaging] [           main] com.msg.MessagingApplication             : No active profile set, falling back to 1 default profile: "default"
+2026-04-07T01:10:12.797+05:30  INFO 26212 --- [distributed-messaging] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2026-04-07T01:10:12.832+05:30  INFO 26212 --- [distributed-messaging] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-07T01:10:12.832+05:30  INFO 26212 --- [distributed-messaging] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-04-07T01:10:13.062+05:30  INFO 26212 --- [distributed-messaging] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-07T01:10:13.064+05:30  INFO 26212 --- [distributed-messaging] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4183 ms
+2026-04-07T01:10:13.535+05:30  INFO 26212 --- [distributed-messaging] [           main] com.msg.config.ZooKeeperConfig           : Connecting to ZooKeeper at localhost:2181 
+2026-04-07T01:10:14.013+05:30  INFO 26212 --- [distributed-messaging] [           main] com.msg.service.ZooKeeperService         : Started ZooKeeperService for node 192.168.8.113:8083
+2026-04-07T01:10:14.287+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 85c221bb-485a-48e1-b4e2-1c7c5b4bbe7d
+2026-04-07T01:10:14.290+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 7831c48d-b039-4e46-9ff0-626b5bbd386a
+2026-04-07T01:10:14.292+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 4846974a-1d9a-41a0-bd22-59bed7487284
+2026-04-07T01:10:14.293+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: c492879a-7f31-4b2d-aac6-21e3ba0b3340
+2026-04-07T01:10:14.293+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 93654ed0-f9fc-4337-8be9-1019841674e6
+2026-04-07T01:10:14.293+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 62d792e4-a0b8-429f-858c-15d2c1e3f224
+2026-04-07T01:10:14.296+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: d59dc81c-5f5d-4539-b776-eb5628e7e696
+2026-04-07T01:10:14.297+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 23b443db-a4f3-4875-b47b-81b39dbd9f66
+2026-04-07T01:10:14.297+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 245051b2-18d9-4988-bf77-e5265b48f1f3
+2026-04-07T01:10:14.297+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 1d271973-8712-495b-b3bb-2d7187fc4ba4
+2026-04-07T01:10:14.297+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 0f1d71fd-8e55-4e47-834e-d61456ff0c3c
+2026-04-07T01:10:14.299+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 42a5d947-c5dd-4703-9f9b-70de2884f056
+2026-04-07T01:10:14.299+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 1ef93908-a55a-4555-bc68-728ba958a322
+2026-04-07T01:10:14.299+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 3b11e47f-f67c-428b-a477-4a358db42772
+2026-04-07T01:10:14.302+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 6958869e-7345-496c-a15b-58bdaa517c85
+2026-04-07T01:10:14.306+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 849b2dcc-a3a3-4b09-a80c-acc7e1365725
+2026-04-07T01:10:14.306+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 807d6f02-50ef-47dd-b806-bd4dbfc1c04b
+2026-04-07T01:10:14.309+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 4b31b4ec-5697-48e8-865d-481fb2389531
+2026-04-07T01:10:14.310+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 1700a5b8-c2fa-429e-a781-7463b14a72ab
+2026-04-07T01:10:14.310+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: c63c49c8-ea51-4586-8c66-d5cb1a4a5534
+2026-04-07T01:10:14.310+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 6138e5cd-8a2b-4c97-93e0-84a1c57ee724
+2026-04-07T01:10:14.312+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 30cb2cf6-c286-4c89-913f-bf8ac39cb650
+2026-04-07T01:10:15.291+05:30  INFO 26212 --- [distributed-messaging] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoint(s) beneath base path '/actuator'
+2026-04-07T01:10:15.558+05:30  INFO 26212 --- [distributed-messaging] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path ''
+2026-04-07T01:10:15.669+05:30  INFO 26212 --- [distributed-messaging] [           main] com.msg.MessagingApplication             : Started MessagingApplication in 8.278 seconds (process running for 10.082)
+2026-04-07T01:10:15.793+05:30  INFO 26212 --- [distributed-messaging] [nio-8083-exec-4] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-07T01:10:15.795+05:30  INFO 26212 --- [distributed-messaging] [nio-8083-exec-4] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-07T01:10:15.802+05:30  INFO 26212 --- [distributed-messaging] [nio-8083-exec-4] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2026-04-07T01:11:44.502+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 03a68108-df28-4614-90cb-863fe3991a91
+2026-04-07T01:19:17.283+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: aef77cf7-c96d-440f-a240-e6a192654282
+2026-04-07T01:19:17.304+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 160b61ef-981e-49c3-844c-a65673af1410
+2026-04-07T01:19:33.596+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 472b349c-c1b8-4fbe-bea8-2fd5f2fe7cd9
+2026-04-07T01:19:33.616+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: c9baf4bb-ade2-4086-b128-aece0d3f18cc
+2026-04-07T01:28:03.783+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: f84056b1-2efe-4011-80e7-e594b24fa830
+2026-04-07T01:28:03.798+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: e95c53a2-ff31-48d2-920a-4ce2b5638688
+2026-04-07T01:28:14.224+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 92f24745-7fd7-4260-ad26-79928c7cfdd7
+2026-04-07T01:28:23.692+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: aa0de1c2-d134-4771-8673-5b3226a33023
+2026-04-07T01:29:18.418+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 852242fa-0837-4ecd-bb2d-be8c40097774
+2026-04-07T01:29:32.822+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 6747ea70-63b2-4175-a4bd-5ab7a8d947ff
+2026-04-07T01:29:32.834+05:30  INFO 26212 --- [distributed-messaging] [NotifyService-0] c.msg.service.MessageReplicationService  : Replicated and saved message: 775fed5a-7df2-42de-b47c-9567e45a77c1

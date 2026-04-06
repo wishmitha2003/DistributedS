@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  zookeeper:
+    image: zookeeper:3.8.3
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOO_MY_ID: 1
+      ZOO_PORT: 2181
+
+  node1:
+    build: backend
+    container_name: messaging-node1
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_PORT=8081
+      - ZK_SERVERS=zookeeper:2181
+    depends_on:
+      - zookeeper
+
+  node2:
+    build: backend
+    container_name: messaging-node2
+    ports:
+      - "8082:8082"
+    environment:
+      - SERVER_PORT=8082
+      - ZK_SERVERS=zookeeper:2181
+    depends_on:
+      - zookeeper
+
+  node3:
+    build: backend
+    container_name: messaging-node3
+    ports:
+      - "8083:8083"
+    environment:
+      - SERVER_PORT=8083
+      - ZK_SERVERS=zookeeper:2181
+    depends_on:
+      - zookeeper

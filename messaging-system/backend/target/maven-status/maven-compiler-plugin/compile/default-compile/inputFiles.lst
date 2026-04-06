@@ -1,0 +1,13 @@
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\service\FaultToleranceService.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\controller\ClusterController.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\service\ConsensusService.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\config\ZooKeeperConfig.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\service\MessageReplicationService.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\controller\StatusWebSocketHandler.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\model\Message.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\service\TimeSyncService.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\controller\MessageController.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\repository\MessageRepository.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\service\ZooKeeperService.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\MessagingApplication.java
+F:\portfolio3\DistributedS\messaging-system\backend\src\main\java\com\msg\config\WebSocketConfig.java
